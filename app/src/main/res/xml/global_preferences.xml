@@ -256,7 +256,7 @@
             android:key="fallback_to_random_tracks" />
 
         <ListPreference
-            app:defaultValue="[heartID]"
+            app:defaultValue="[shuffleAllID]"
             app:dialogTitle="@string/settings_custom_command_first_button"
             app:entries="@array/custom_commands_titles"
             app:entryValues="@array/custom_commands_values"

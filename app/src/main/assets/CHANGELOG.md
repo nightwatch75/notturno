@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.34.0.1
+- Updated to Tempus 4.34.0: auto download, playlists and albums as launcher shortcuts, resume of broken streams and more.
+- Android Auto: Shuffle all, Go to album and Go to artist are always there, in this order. The one that is on gets a ring around its icon, so you always know the mode: all songs, one album or one artist at random.
+- Android Auto: Shuffle all is a button of its own and can be picked in Settings, custom buttons. The disc no longer turns into Shuffle all.
 ## 4.32.1.4
 - Android Auto: the artist and album line now also shows for songs started from the phone and for downloaded songs.
 

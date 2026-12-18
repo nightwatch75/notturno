@@ -368,11 +368,13 @@
         <item>リピート</item>
         <item>シャッフル</item>
         <item>インスタントミックス</item>
+        <item>Shuffle all</item>
     </string-array>
     <string-array name="custom_commands_values" translatable="false">
         <item>[heartID]</item>
         <item>[repeatID]</item>
         <item>[shuffleID]</item>
         <item>[instantMixID]</item>
+        <item>[shuffleAllID]</item>
     </string-array>
 </resources>

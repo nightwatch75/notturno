@@ -569,6 +569,9 @@
     <string name="whats_new_title">What\'s new</string>
     <string name="custom_command_goto_artist">Go to artist</string>
     <string name="custom_command_shuffle_all">Shuffle all</string>
+    <string name="mode_all">Playing: all songs, shuffled</string>
+    <string name="mode_album">Playing: one album</string>
+    <string name="mode_artist">Playing: one artist, shuffled</string>
     <string name="settings_custom_command_first_button">First custom command</string>
     <string name="settings_custom_command_second_button">Second custom command</string>
 

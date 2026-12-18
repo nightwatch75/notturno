@@ -390,6 +390,7 @@
         <item>Təkrarla</item>
         <item>Qarışdır</item>
         <item>Ani qarışıq</item>
+        <item>Shuffle all</item>
     </string-array>
 
 </resources>

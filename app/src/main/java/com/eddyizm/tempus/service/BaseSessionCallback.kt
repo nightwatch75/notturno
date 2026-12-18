@@ -159,6 +159,20 @@ open class BaseSessionCallback(
             .setSlots(CommandButton.SLOT_OVERFLOW)
             .build()
 
+    // The same three buttons with a ring around the icon: the ring marks the mode that is on.
+    @Suppress("DEPRECATION")
+    private fun ringed(command: String, nameRes: Int, iconRes: Int) =
+        CommandButton.Builder(CommandButton.ICON_UNDEFINED)
+            .setDisplayName(context.getString(nameRes))
+            .setSessionCommand(SessionCommand(command, Bundle.EMPTY))
+            .setIconResId(iconRes)
+            .setSlots(CommandButton.SLOT_OVERFLOW)
+            .build()
+
+    private val modeAllButton = ringed(Constants.CUSTOM_COMMAND_SHUFFLE_ALL, R.string.mode_all, R.drawable.ic_mode_all)
+    private val modeAlbumButton = ringed(Constants.CUSTOM_COMMAND_GOTO_ALBUM, R.string.mode_album, R.drawable.ic_mode_album)
+    private val modeArtistButton = ringed(Constants.CUSTOM_COMMAND_GOTO_ARTIST, R.string.mode_artist, R.drawable.ic_mode_artist)
+
     // Standard transport controls. Kept pinned in setMediaButtonPreferences so the custom
     // overflow buttons can't take their place on the last track (see #663).
     private val previousButton =
@@ -350,12 +364,13 @@ open class BaseSessionCallback(
         val customLayout = mutableListOf<CommandButton>()
 
         val allButtons = listOf(
+            "[shuffleAllID]",
+            "[gotoAlbumID]",
+            "[gotoArtistID]",
             "[heartID]",
             "[repeatID]",
             "[shuffleID]",
-            "[instantMixID]",
-            "[gotoAlbumID]",
-            "[gotoArtistID]")
+            "[instantMixID]")
         val tabButton = listOfNotNull(
             Preferences.getCustomCommandFirstButton(),
             Preferences.getCustomCommandSecondButton()
@@ -363,11 +378,7 @@ open class BaseSessionCallback(
 
         val remainingButtons = allButtons.filter { it !in tabButton }
 
-        tabButton.forEach { id ->
-            getCommandButton(id, player, isRatingPending)?.let { customLayout.add(it) }
-        }
-
-        remainingButtons.forEach { id ->
+        (tabButton + remainingButtons).forEach { id ->
             getCommandButton(id, player, isRatingPending)?.let { customLayout.add(it) }
         }
 
@@ -393,22 +404,30 @@ open class BaseSessionCallback(
 
             "[instantMixID]" -> if (!MediaManager.continuousPlayIsRunning.get()) customCommandInstantMixOn
             else customCommandInstantMixOff
-            // On an album queue the disc turns into Shuffle all, which turns back into the disc.
+            "[shuffleAllID]" -> if (currentMode(player) == QueueKind.Mode.ALL) modeAllButton else customCommandShuffleAll
             "[gotoAlbumID]" -> when {
-                isAlbumQueue(player) -> customCommandShuffleAll
+                currentMode(player) == QueueKind.Mode.ALBUM -> modeAlbumButton
                 player.currentMediaItem?.mediaMetadata?.extras?.getString("albumId") != null -> customCommandGotoAlbum
                 else -> null
             }
-            "[gotoArtistID]" -> if (player.currentMediaItem?.mediaMetadata?.extras?.getString("artistId") != null) customCommandGotoArtist else null
+            "[gotoArtistID]" -> when {
+                currentMode(player) == QueueKind.Mode.ARTIST -> modeArtistButton
+                player.currentMediaItem?.mediaMetadata?.extras?.getString("artistId") != null -> customCommandGotoArtist
+                else -> null
+            }
             else -> null
         }
     }
 
-    private fun isAlbumQueue(player: Player): Boolean {
-        if (player.mediaItemCount < 2) return false
-        return QueueKind.isAlbumQueue((0 until player.mediaItemCount).map {
-            player.getMediaItemAt(it).mediaMetadata.extras?.getString("albumId")
-        })
+    private fun currentMode(player: Player): QueueKind.Mode {
+        val item = player.currentMediaItem ?: return QueueKind.Mode.NONE
+        return QueueKind.modeOf(
+            (0 until player.mediaItemCount).map { player.getMediaItemAt(it).mediaMetadata.extras?.getString("albumId") },
+            item.mediaId,
+            Preferences.getGlobalShuffleIds(),
+            Preferences.getArtistShuffleId(),
+            item.mediaMetadata.extras?.getString("artistId")
+        )
     }
 
     // A star made in the app writes the registry and never the session, so the playing item keeps

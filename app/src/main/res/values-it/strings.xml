@@ -556,4 +556,7 @@
     <string name="la_perms_nearby_devices_description">Necessaria per trovare altri dispositivi tramite UPnP e Chromecast.</string>
     <string name="search_title_empty_response">Nessun risultato.</string>
     <string name="search_description_empty_response">Abbiamo controllato la risposta del server ma era vuota.</string>
+    <string name="mode_all">In riproduzione: tutti i brani, in ordine casuale</string>
+    <string name="mode_album">In riproduzione: un album</string>
+    <string name="mode_artist">In riproduzione: un artista, in ordine casuale</string>
 </resources>

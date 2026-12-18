@@ -789,7 +789,7 @@ object Preferences {
 
     @JvmStatic
     fun getCustomCommandFirstButton(): String? {
-        return App.getInstance().preferences.getString(CUSTOM_COMMAND_FIRST_BUTTON, "[heartID]")
+        return App.getInstance().preferences.getString(CUSTOM_COMMAND_FIRST_BUTTON, "[shuffleAllID]")
     }
 
     @JvmStatic
